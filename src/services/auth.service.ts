@@ -11,13 +11,13 @@ export default class AuthService {
     const settings: any = {
       userStore: new WebStorageStateStore({ store: window.localStorage }),
       authority: STS_DOMAIN.value,
-      client_id: "ihma_efond_web",
+      client_id: "ihma_support_web",
       redirect_uri: `${CURRENT_URL}/callback.html`,
       automaticSilentRenew: true,
       silent_redirect_uri: `${CURRENT_URL}/silent-renew.html`,
       response_type: "code",
       scope:
-        "openid profile  ihma_efond_api  ihma_adm_api IdentityServerApi ",
+        "openid profile ihma_support_api  ihma_adm_api IdentityServerApi",
       post_logout_redirect_uri: `${CURRENT_URL}/`,
       filterProtocolClaims: true,
       revokeAccessTokenOnSignout: true
