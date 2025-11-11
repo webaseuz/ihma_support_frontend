@@ -1,6 +1,5 @@
 import { RouteRecordRaw } from "vue-router";
-import { InfoRoutes } from "@/views/info/Router";
-import { ReportRouter } from "@/views/report/Router";
+import { DocumentsRouter } from "@/views/documents/Routes";
 const MainRoutes: RouteRecordRaw = {
   path: "/main",
   meta: {
@@ -13,8 +12,7 @@ const MainRoutes: RouteRecordRaw = {
       path: "/",
       redirect: "/home"
     },
-    ...InfoRoutes,
-    ...ReportRouter,
+    ...DocumentsRouter,
     {
       name: "Dashboard",
       path: "/home",

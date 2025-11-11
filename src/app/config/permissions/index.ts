@@ -1,6 +1,6 @@
-// import system from "./system";
-import project from "./project";
-import info from "./info";
-import report from "./report";
 
-export default [...info,...project,...report];
+import documents from "./documents";
+
+export default [
+    ...documents
+];
