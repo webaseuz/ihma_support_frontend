@@ -1914,6 +1914,11 @@ data-view-byte-offset@^1.0.1:
     es-errors "^1.3.0"
     is-data-view "^1.0.1"
 
+date-fns@^4.1.0:
+  version "4.1.0"
+  resolved "https://registry.npmjs.org/date-fns/-/date-fns-4.1.0.tgz"
+  integrity sha512-Ukq0owbQXxa/U3EGtsdVBkR1w7KOQ5gIBqdH2hkvknzZPYvBxb/aa6E8L7tmjFtkwZBu3UXBbjIgPo/Ez4xaNg==
+
 date-format-parse@^0.2.7:
   version "0.2.7"
   resolved "https://registry.npmjs.org/date-format-parse/-/date-format-parse-0.2.7.tgz"
@@ -3334,6 +3339,11 @@ pdfjs-dist@^2.10.377:
     dommatrix "^1.0.3"
     web-streams-polyfill "^3.2.1"
 
+perfect-scrollbar@^1.5.5:
+  version "1.5.6"
+  resolved "https://registry.npmjs.org/perfect-scrollbar/-/perfect-scrollbar-1.5.6.tgz"
+  integrity sha512-rixgxw3SxyJbCaSpo1n35A/fwI1r2rdwMKOTCg/AcG+xOEyZcE8UHVjpZMFCVImzsFoCZeJTT+M/rdEIQYO2nw==
+
 picocolors@^1.0.0, picocolors@^1.1.1:
   version "1.1.1"
   resolved "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz"
@@ -4052,6 +4062,13 @@ vue3-pdfjs@^0.1.6:
   dependencies:
     pdfjs-dist "^2.10.377"
     vue "^3.2.19"
+
+vue3-perfect-scrollbar@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.npmjs.org/vue3-perfect-scrollbar/-/vue3-perfect-scrollbar-2.0.0.tgz"
+  integrity sha512-nSWVcRyViCgt0Pe3RhU3w/BllLcFSrEzYOGlRBjSyhVmiZlERHHziffW+9P8L0IMEWouC5t+uYrgNJGSAElqMA==
+  dependencies:
+    perfect-scrollbar "^1.5.5"
 
 vuetify@^3.6.11:
   version "3.8.1"

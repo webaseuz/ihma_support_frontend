@@ -16,6 +16,8 @@ import axios from "axios";
 // @ts-ignore
 import velocity from "velocity-animate";
 import loadComponents from "./componentsLoader";
+import { PerfectScrollbarPlugin } from 'vue3-perfect-scrollbar';
+import 'vue3-perfect-scrollbar/style.css';
 
 export const buildApp = () => {
   const app = createApp(App);
@@ -31,6 +33,7 @@ export const buildApp = () => {
   app.use(Notifications, { velocity });
   app.use(vuetify);
   app.use(i18n);
+  app.use(PerfectScrollbarPlugin)
 
   return { router, app, i18n, pinia };
 };

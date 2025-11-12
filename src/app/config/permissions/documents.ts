@@ -8,7 +8,7 @@ export default [
     children: [
       {
         title: "Inbox",
-        to: "/document/inbox",
+        to: "/documents/inbox",
         visible: true,
         icon: InboxIcon
       }
