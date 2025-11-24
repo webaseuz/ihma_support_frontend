@@ -1,58 +1,29 @@
 import { defineStore } from 'pinia';
-// project imports
-import axios from '@/services/axios';
-import { sub } from 'date-fns';
 
-interface chatType {
-    chats: any;
-    chatContent: any;
+interface IState {
+    chatItems: any,
+    chatList : any
 }
 
-export const useChatStore = defineStore({
-    id: 'chat',
-    state: (): chatType => ({
-        chats: [],
-        chatContent: 1
+
+export const useChatStore = defineStore('useChat', {
+    state: (): IState => ({
+        chatItems: [
+            { id: 1, createdAt: '15:00', type: 'text', msg: 'lorem ipsum dolor dhsjdhsj dhjshds' },
+            { id: 2, createdAt: '15:00', type: 'text', msg: 'lorem ipsum dolor dhsjdhsj dhjshds', img: 'https://cdn.vuetifyjs.com/images/john.png' }
+        ],
+        chatList: [
+            { prependAvatar: 'https://cdn.vuetifyjs.com/images/john.png', subtitle: 'john@google.com', title: 'John Leider', time: '5 hours' },
+            { prependAvatar: 'https://cdn.vuetifyjs.com/images/john.png', subtitle: 'john@google.com', title: 'John Leider', time: '5 hours' },
+            { prependAvatar: 'https://cdn.vuetifyjs.com/images/john.png', subtitle: 'john@google.com', title: 'John Leider', time: '5 hours' },
+            { prependAvatar: 'https://cdn.vuetifyjs.com/images/john.png', subtitle: 'john@google.com', title: 'John Leider', time: '5 hours' }
+        ]
     }),
     getters: {
-        // Get Chats from Getters
-        // getChats(state) {
-        //     return state.chats;
-        // }
+        getChatItems(): any {
+            return this.chatItems
+        }
     },
     actions: {
-        // Fetch Chat from action
-        async fetchChats() {
-            try {
-                const data = await axios.get('/api/data/chat/ChatData');
-                this.chats = data.data;
-            } catch (error) {
-                alert(error);
-                console.log(error);
-            }
-        },
-        //select chat
-        SelectChat(itemID: number) {
-            this.chatContent = itemID;
-        },
-        sendMsg(itemID: number, item: string) {
-            const newMessage = {
-                id: itemID,
-                msg: item,
-                type: 'text',
-                attachments: [],
-                createdAt: sub(new Date(), { seconds: 1 }),
-                senderId: itemID
-            };
-
-            this.chats = this.chats.filter((chat: any) => {
-                return chat.id === itemID
-                    ? {
-                          ...chat,
-                          ...chat.chatHistory.push(newMessage)
-                      }
-                    : chat;
-            });
-        }
     }
 });

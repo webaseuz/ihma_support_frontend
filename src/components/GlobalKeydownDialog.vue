@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import TextAppErrorService from "@/services/info/textapperror.service.ts";
+// import TextAppErrorService from "@/services/info/textapperror.service.ts";
 import { useErrorToast } from "@/utils/helpers/useErrorToast";
 import { notify } from "@kyvg/vue3-notification";
 
@@ -74,25 +74,25 @@ function closeDialog(): void {
 
 async function sendData() {
   loading.value = true;
-  await TextAppErrorService.Create({
-    errorMessage: selectedText.value,
-    errorUrl: currentUrl.value,
-    additionalInfo: description.value
-  })
-    .then((response: any) => {
-      notify({
-        type: "success",
-        title: "Muvaffaqiyatli",
-        text: "Xatolik muvaffaqiyatli yuborildi."
-      });
-    })
-    .catch((error: any) => {
-      setError(error);
-    })
-    .finally(() => {
-      loading.value = false;
-      showDialog.value = false;
-    });
+  // await TextAppErrorService.Create({
+  //   errorMessage: selectedText.value,
+  //   errorUrl: currentUrl.value,
+  //   additionalInfo: description.value
+  // })
+  //   .then((response: any) => {
+  //     notify({
+  //       type: "success",
+  //       title: "Muvaffaqiyatli",
+  //       text: "Xatolik muvaffaqiyatli yuborildi."
+  //     });
+  //   })
+  //   .catch((error: any) => {
+  //     setError(error);
+  //   })
+  //   .finally(() => {
+  //     loading.value = false;
+  //     showDialog.value = false;
+  //   });
 }
 </script>
 
